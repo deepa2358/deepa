@@ -12,12 +12,12 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     body {
-      background: #f5faff; /* Light blue background */
+      background: #f5faff;
       color: #333;
       line-height: 1.6;
     }
     header {
-      background: #e8f3fc; /* lighter blue */
+      background: #e8f3fc;
       color: #1b4f72;
       padding: 40px 20px;
       text-align: center;
@@ -29,7 +29,7 @@
       border-radius: 50%;
       object-fit: cover;
       margin-bottom: 15px;
-      border: 6px solid #4aa3df; /* bold light blue border */
+      border: 6px solid #4aa3df;
       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
     header h1 { font-size: 2.5rem; margin-bottom: 10px; }
@@ -43,6 +43,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
+      flex-wrap: wrap;
     }
     nav a {
       color: #1b4f72;
@@ -80,7 +81,7 @@
     }
     .card:hover, .timeline-item:hover { 
       transform: scale(1.03);
-      background: linear-gradient(135deg, #e8f4fc, #f5faff); /* blue gradient */
+      background: linear-gradient(135deg, #e8f4fc, #f5faff);
     }
 
     .timeline-item h3 {
@@ -89,7 +90,6 @@
     }
     .timeline-item p { color: #555; }
 
-    /* Contact Buttons */
     .contact-buttons {
       display: flex;
       justify-content: center;
@@ -104,7 +104,7 @@
       background: #4aa3df;
       width: 70px;
       height: 70px;
-      border-radius: 15px; /* Rounded corners instead of circle */
+      border-radius: 15px;
       border: none;
       cursor: pointer;
       transition: transform 0.3s, background 0.3s;
@@ -119,7 +119,6 @@
       height: 35px;
     }
 
-    /* Popup Styles */
     .popup {
       display: none;
       position: fixed;
@@ -169,6 +168,46 @@
       padding: 20px;
       margin-top: 40px;
       border-top: 2px solid #b3d9f5;
+    }
+
+    @media (max-width: 600px) {
+      header img {
+        width: 120px;
+        height: 120px;
+      }
+      header h1 { font-size: 1.8rem; }
+      header p { font-size: 1rem; }
+
+      section { padding: 30px 15px; }
+
+      nav a {
+        flex: 1 1 50%;
+        text-align: center;
+      }
+
+      .skills, .timeline {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 400px) {
+      .skills, .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .contact-buttons {
+        gap: 15px;
+      }
+      .contact-buttons button, .contact-buttons a {
+        width: 55px;
+        height: 55px;
+      }
+      .contact-buttons img {
+        width: 25px;
+        height: 25px;
+      }
     }
   </style>
 </head>
@@ -282,7 +321,6 @@
     </div>
   </section>
 
-  <!-- Popup -->
   <div class="popup" id="infoPopup">
     <div class="popup-content">
       <p id="popupText"></p>
@@ -297,8 +335,6 @@
 
   <script>
     let currentValue = "";
-
-    // Smooth scrolling
     document.querySelectorAll('nav a').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
@@ -308,7 +344,6 @@
       });
     });
 
-    // Popup functions
     function showPopup(type) {
       if (type === "email") {
         currentValue = "jadhavdeepa16@gmail.com";
